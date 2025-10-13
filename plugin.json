@@ -10,7 +10,7 @@
   "MinWoxVersion": "2.0.0",
   "Runtime": "python",
   "Website": "https://github.com/hwiorn/Wox.Plugin.Kyobobooks.Search",
-  "Entry": "Wox.Plugin.Kyobobooks.Search/main.py",
+  "Entry": "KyobobooksSearch/main.py",
   "Icon": "relative:image/app.png",
   "SupportedOS": [
     "windows",

@@ -1,4 +1,4 @@
-from .main import KoybobooksSearchPlugin
+from .main import KyobobooksSearchPlugin
 
 __version__ = "0.1.0"
-__all__ = ["KoybobooksSearchPlugin"]
+__all__ = ["KyobobooksSearchPlugin"]

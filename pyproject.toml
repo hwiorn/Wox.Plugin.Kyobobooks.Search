@@ -5,7 +5,8 @@ description = "Searching books on koybobooks"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "wox-plugin==0.0.48"
+    "wox-plugin==0.0.48",
+    "httpx>=0.27.0"
 ]
 
 [project.optional-dependencies]
