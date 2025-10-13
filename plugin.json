@@ -4,7 +4,7 @@
     "book"
   ],
   "Name": "kyobobooks-search 교보문고 검색",
-  "Description": "Searching books on koybobooks",
+  "Description": "Searching books in kyobobooks",
   "Author": "Tim Lee <hwiorn@gmail.com>",
   "Version": "0.0.1",
   "MinWoxVersion": "2.0.0",
