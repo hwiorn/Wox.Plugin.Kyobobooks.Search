@@ -1,4 +1,5 @@
 import platform
+import re
 import subprocess
 import urllib.parse
 import webbrowser
@@ -110,7 +111,12 @@ class KyobobooksSearchPlugin(Plugin):
                 if len(fields) > 14:
                     image_url = urllib.parse.unquote(fields[14])
                 if len(fields) > 21:
+                    # Decode snippet and replace newlines with spaces
                     snippet = urllib.parse.unquote(fields[21])
+                    # Replace all newlines and carriage returns with spaces
+                    snippet = snippet.replace("\n", " ").replace("\r", " ")
+                    # Replace multiple consecutive spaces with a single space
+                    snippet = re.sub(r"\s+", " ", snippet).strip()
 
                 # Get book title
                 book_title = urllib.parse.unquote(item.get("CMDT_NAME", ""))
