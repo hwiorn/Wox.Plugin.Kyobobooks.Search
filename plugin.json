@@ -1,20 +1,20 @@
 {
-    "Id": "replaceme_with_id",
-    "TriggerKeywords": [
-        "replaceme_with_keyword"
-    ],
-    "Name": "replaceme_with_name",
-    "Description": "replaceme_with_description",
-    "Author": "",
-    "Version": "0.0.1",
-    "MinWoxVersion": "2.0.0",
-    "Runtime": "python",
-    "Website": "replaceme_with_website",
-    "Entry": "replaceme_with_projectname/main.py",
-    "Icon": "relative:image/app.png",
-    "SupportedOS": [
-        "windows",
-        "linux",
-        "darwin"
-    ]
+  "Id": "4B39A23D-761A-497D-B13B-2C01474B5EC1",
+  "TriggerKeywords": [
+    "book"
+  ],
+  "Name": "kyobobooks-search 교보문고 검색",
+  "Description": "Searching books on koybobooks",
+  "Author": "Tim Lee <hwiorn@gmail.com>",
+  "Version": "0.0.1",
+  "MinWoxVersion": "2.0.0",
+  "Runtime": "python",
+  "Website": "https://github.com/hwiorn/Wox.Plugin.Kyobobooks.Search",
+  "Entry": "Wox.Plugin.Kyobobooks.Search/main.py",
+  "Icon": "relative:image/app.png",
+  "SupportedOS": [
+    "windows",
+    "linux",
+    "darwin"
+  ]
 }

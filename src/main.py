@@ -15,7 +15,7 @@ from wox_plugin import (
 )
 
 
-class MyPlugin(Plugin):
+class KoybobooksSearchPlugin(Plugin):
     api: PublicAPI
 
     async def init(self, ctx: Context, init_params: PluginInitParams) -> None:
@@ -55,4 +55,4 @@ class MyPlugin(Plugin):
         return results
 
 
-plugin = MyPlugin()
+plugin = KoybobooksSearchPlugin()

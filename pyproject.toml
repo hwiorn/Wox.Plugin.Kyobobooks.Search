@@ -1,7 +1,7 @@
 [project]
-name = "replaceme_with_projectname"
+name = "kyobobooks_search"
 version = "0.1.0"
-description = "replace_with_description"
+description = "Searching books on koybobooks"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
