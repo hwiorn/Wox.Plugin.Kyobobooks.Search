@@ -6,7 +6,7 @@
   "Name": "kyobobooks-search 교보문고 검색",
   "Description": "Searching books in kyobobooks",
   "Author": "Tim Lee <hwiorn@gmail.com>",
-  "Version": "0.0.1",
+  "Version": "0.0.2",
   "MinWoxVersion": "2.0.0",
   "Runtime": "python",
   "Website": "https://github.com/hwiorn/Wox.Plugin.Kyobobooks.Search",

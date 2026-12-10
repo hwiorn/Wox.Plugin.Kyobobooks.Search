@@ -5,7 +5,7 @@ description = "Searching books in kyobobooks"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "wox-plugin==0.0.48",
+    "wox-plugin==0.0.97",
     "httpx>=0.27.0"
 ]
 

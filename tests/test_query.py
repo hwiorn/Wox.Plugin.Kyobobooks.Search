@@ -1,15 +1,60 @@
 import unittest
+from unittest.mock import AsyncMock, MagicMock, patch
 
-from src.main import MyPlugin
+from wox_plugin import ActionContext, Context, PluginInitParams, Query
+
+from src.main import KyobobooksSearchPlugin
 
 
-class TestMyPlugin(unittest.TestCase):
-    def setUp(self):
-        self.plugin = MyPlugin()
+class TestKyobobooksSearchPlugin(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self) -> None:
+        self.plugin = KyobobooksSearchPlugin()
+        self.api = MagicMock()
+        self.api.notify = AsyncMock()
+        self.api.log = AsyncMock()
+        await self.plugin.init(Context.new(), PluginInitParams(api=self.api, plugin_directory="/tmp"))
 
-    def test_query(self):
-        results = self.plugin.query(None, {"search": "test"})
-        self.assertIsNotNone(results)
+    async def test_query_returns_wox_0_0_97_compatible_results(self) -> None:
+        fields = [""] * 22
+        fields[1] = "컴퓨터"
+        fields[3] = "김상형"
+        fields[4] = "한빛미디어"
+        fields[14] = "https://contents.kyobobook.co.kr/sih/fit-in/200x0/pdt/9791162240540.jpg"
+        fields[21] = "파이썬 입문서"
+
+        fake_response = MagicMock()
+        fake_response.raise_for_status = MagicMock()
+        fake_response.json.return_value = {
+            "data": {
+                "resultDocuments": [
+                    {
+                        "SALE_CMDTID": "S000001234567",
+                        "SALE_CMDT_DVSN_CODE_SUB": "KOR",
+                        "CMDT_NAME": "파이썬 정복",
+                        "TOT_RELATE_HTML_LIST": "$@".join(fields),
+                    }
+                ]
+            }
+        }
+        self.plugin.http_client.get = AsyncMock(return_value=fake_response)
+
+        query = MagicMock(spec=Query)
+        query.search = "파이썬"
+
+        results = await self.plugin.query(Context.new(), query)
+
+        self.assertEqual(len(results), 1)
+        result = results[0]
+        self.assertIn("파이썬 정복", result.title)
+        expected_url = "https://product.kyobobook.co.kr/detail/S000001234567"
+        self.assertEqual(result.actions[0].context_data, {"url": expected_url})
+        self.assertEqual(result.actions[1].context_data, {"url": expected_url})
+
+        ctx = Context.new()
+        action_ctx = ActionContext(result_id="", result_action_id="", context_data=result.actions[0].context_data)
+        with patch("src.main.webbrowser.open") as mock_open:
+            await self.plugin.open_url_action(ctx, action_ctx)
+            mock_open.assert_called_once_with(expected_url)
 
 
 if __name__ == "__main__":
