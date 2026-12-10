@@ -14,7 +14,7 @@ class TestKyobobooksSearchPlugin(unittest.IsolatedAsyncioTestCase):
         self.api.log = AsyncMock()
         await self.plugin.init(Context.new(), PluginInitParams(api=self.api, plugin_directory="/tmp"))
 
-    async def test_query_returns_wox_0_0_97_compatible_results(self) -> None:
+    def _make_fake_response(self) -> MagicMock:
         fields = [""] * 22
         fields[1] = "컴퓨터"
         fields[3] = "김상형"
@@ -36,10 +36,14 @@ class TestKyobobooksSearchPlugin(unittest.IsolatedAsyncioTestCase):
                 ]
             }
         }
-        self.plugin.http_client.get = AsyncMock(return_value=fake_response)
+        return fake_response
+
+    async def test_query_returns_wox_0_0_97_compatible_results(self) -> None:
+        self.plugin.http_client.get = AsyncMock(return_value=self._make_fake_response())
 
         query = MagicMock(spec=Query)
         query.search = "파이썬"
+        query.is_global_query.return_value = False
 
         results = await self.plugin.query(Context.new(), query)
 
@@ -55,6 +59,24 @@ class TestKyobobooksSearchPlugin(unittest.IsolatedAsyncioTestCase):
         with patch("src.main.webbrowser.open") as mock_open:
             await self.plugin.open_url_action(ctx, action_ctx)
             mock_open.assert_called_once_with(expected_url)
+
+    async def test_global_query_handles_shared_book_prefix_only(self) -> None:
+        mock_get = AsyncMock(return_value=self._make_fake_response())
+        self.plugin.http_client.get = mock_get
+
+        unrelated = MagicMock(spec=Query)
+        unrelated.search = "파이썬"
+        unrelated.is_global_query.return_value = True
+        self.assertEqual(await self.plugin.query(Context.new(), unrelated), [])
+        mock_get.assert_not_awaited()
+
+        shared = MagicMock(spec=Query)
+        shared.search = "book 파이썬"
+        shared.is_global_query.return_value = True
+        results = await self.plugin.query(Context.new(), shared)
+        mock_get.assert_awaited_once()
+        self.assertEqual(len(results), 1)
+        self.assertIn("파이썬 정복", results[0].title)
 
 
 if __name__ == "__main__":

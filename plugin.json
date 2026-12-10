@@ -1,12 +1,14 @@
 {
   "Id": "4B39A23D-761A-497D-B13B-2C01474B5EC1",
   "TriggerKeywords": [
-    "book"
+    "*",
+    "kyobo",
+    "kb"
   ],
   "Name": "kyobobooks-search 교보문고 검색",
   "Description": "Searching books in kyobobooks",
   "Author": "Tim Lee <hwiorn@gmail.com>",
-  "Version": "0.0.2",
+  "Version": "0.0.3",
   "MinWoxVersion": "2.0.0",
   "Runtime": "python",
   "Website": "https://github.com/hwiorn/Wox.Plugin.Kyobobooks.Search",
